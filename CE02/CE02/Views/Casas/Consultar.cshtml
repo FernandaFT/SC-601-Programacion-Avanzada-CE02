@@ -1,0 +1,102 @@
+﻿@model List<CE02.Models.CasasModel>
+
+@{
+    ViewBag.Title = "Consultar";
+    Layout = "~/Views/Shared/_LayoutExterno.cshtml";
+}
+
+<div class="container-scroller">
+    <div class="container-fluid page-body-wrapper">
+        <div class="main-panel-body">
+
+            <!-- 🔥 CENTRADO TOTAL -->
+            <div class="content-wrapper d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+
+                <div class="main-panel w-100">
+
+                    <div class="content-wrapper">
+
+                        <div class="row justify-content-center mb-4">
+                            <div class="col-md-10 col-lg-10">
+                                <div class="d-flex">
+                                    <a href="@Url.Action("Index", "Home")"
+                                       class="btn btn-gradient-danger btn-rounded btn-fw">
+                                        <i class="mdi mdi-arrow-left"></i>
+                                        Ir al Inicio
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row justify-content-center">
+                            <div class="col-md-10 col-lg-10 grid-margin stretch-card">
+                                <div class="card bg-gradient-primary card-img-holder shadow-lg">
+                                    <div class="card-body text-center">
+
+                                        <img src="~/Template/image/circle.svg"
+                                             class="card-img-absolute"
+                                             alt="circle-image" />
+
+                                        <h4 class="card-title text-white mb-4">
+                                            Consulta de Casas
+                                        </h4>
+
+                                        <div class="table-responsive">
+                                            <table class="table table-hover table-striped text-center">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Descripción</th>
+                                                        <th>Precio</th>
+                                                        <th>Usuario</th>
+                                                        <th>Estado</th>
+                                                        <th>Fecha</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @if (Model != null && Model.Count > 0)
+                                                    {
+                                                        foreach (var item in Model)
+                                                        {
+                                                            <tr>
+                                                                <td>@item.DescripcionCasa</td>
+                                                                <td>₡@item.PrecioCasa.ToString("N2")</td>
+                                                                <td>
+                                                                    @(string.IsNullOrEmpty(item.UsuarioAlquiler) ? "-" : item.UsuarioAlquiler)
+                                                                </td>
+                                                                <td>
+                                                                    @if (item.Estado == "Disponible")
+                                                                    {
+                                                                        <span class="badge badge-success">Disponible</span>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <span class="badge badge-danger">Reservada</span>
+                                                                    }
+                                                                </td>
+                                                                <td>@item.FechaAlquiler</td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <tr>
+                                                            <td colspan="5">No hay casas registradas</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
