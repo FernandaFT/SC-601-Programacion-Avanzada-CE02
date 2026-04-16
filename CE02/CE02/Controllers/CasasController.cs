@@ -15,8 +15,9 @@ namespace CE02.Controllers
             return View();
         }
 
-        #region Consultar
-        [HttpGet]
+
+    #region Consultar
+    [HttpGet]
         public ActionResult Consultar()
         {
             using (var context = new CasoEstudioKNEntities())
@@ -38,11 +39,71 @@ namespace CE02.Controllers
         #endregion
 
         #region Alquiler
+
         [HttpGet]
         public ActionResult Alquiler()
         {
-            return View();
+            using (var context = new CasoEstudioKNEntities())
+            {
+                var lista = context.CasasSistema
+                    .Where(x => x.UsuarioAlquiler == null || x.UsuarioAlquiler == "")
+                    .Select(x => new
+                    {
+                        Value = x.IdCasa,
+                        Text = x.DescripcionCasa,
+                        Precio = x.PrecioCasa
+                    }).ToList();
+
+                ViewBag.ListaCasas = lista;
+
+                return View();
+            }
         }
+
+        [HttpPost]
+        public ActionResult Alquiler(CasasModel model)
+        {
+            if (string.IsNullOrEmpty(model.UsuarioAlquiler))
+            {
+                CargarCasas();
+                return View(model);
+            }
+
+            using (var context = new CasoEstudioKNEntities())
+            {
+                var casa = context.CasasSistema.Find(model.IdCasa);
+
+                if (casa != null && (casa.UsuarioAlquiler == null || casa.UsuarioAlquiler == ""))
+                {
+                    casa.UsuarioAlquiler = model.UsuarioAlquiler;
+                    casa.FechaAlquiler = DateTime.Now;
+
+                    context.SaveChanges();
+                }
+
+                return RedirectToAction("Consultar");
+            }
+        }
+
+        private void CargarCasas()
+        {
+            using (var context = new CasoEstudioKNEntities())
+            {
+                var lista = context.CasasSistema
+                    .Where(x => x.UsuarioAlquiler == null || x.UsuarioAlquiler == "")
+                    .Select(x => new
+                    {
+                        Value = x.IdCasa,
+                        Text = x.DescripcionCasa,
+                        Precio = x.PrecioCasa
+                    }).ToList();
+
+                ViewBag.ListaCasas = lista;
+            }
+        }
+
         #endregion
     }
+
+
 }

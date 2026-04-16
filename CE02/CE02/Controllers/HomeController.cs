@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 
-namespace T03.Controllers
+namespace CE02.Controllers
 {
     public class HomeController : Controller
     {

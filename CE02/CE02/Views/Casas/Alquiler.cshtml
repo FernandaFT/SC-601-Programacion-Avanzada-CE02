@@ -1,8 +1,69 @@
-﻿
+﻿@model CE02.Models.CasasModel
+
 @{
     ViewBag.Title = "Alquiler";
     Layout = "~/Views/Shared/_LayoutExterno.cshtml";
 }
 
-<h2>Alquiler</h2>
+<div class="container mt-4">
 
+    
+    <h2 class="text-center mb-4">Alquiler de Casas</h2>
+
+    <div class="mb-3">
+        <a href="@Url.Action("Consultar", "Casas")" class="btn btn-secondary">
+            ← Volver
+        </a>
+    </div>
+
+    @using (Html.BeginForm("Alquiler", "Casas", FormMethod.Post))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group mb-3">
+            <label>Casa</label>
+            @Html.DropDownListFor(m => m.IdCasa,
+                new SelectList(ViewBag.ListaCasas, "Value", "Text"),
+                "--Seleccione--",
+                new { @class = "form-control", id = "ddlCasa", required = "required" })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Precio</label>
+            @Html.TextBoxFor(m => m.PrecioCasa,
+                new { @class = "form-control", id = "txtPrecio", @readonly = "readonly" })
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Usuario</label>
+            @Html.TextBoxFor(m => m.UsuarioAlquiler,
+                new { @class = "form-control", required = "required" })
+
+            @Html.ValidationMessageFor(m => m.UsuarioAlquiler, "", new { @class = "text-danger" })
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-primary">
+            Alquilar
+        </button>
+    }
+    
+
+</div>
+
+<script>
+    var casas = @Html.Raw(Json.Encode(ViewBag.ListaCasas));
+
+    document.getElementById("ddlCasa").addEventListener("change", function () {
+        var id = this.value;
+
+        var casa = casas.find(x => x.Value.toString() === id);
+
+        if (casa) {
+            document.getElementById("txtPrecio").value = casa.Precio;
+        } else {
+            document.getElementById("txtPrecio").value = "";
+        }
+    });
+</script>
